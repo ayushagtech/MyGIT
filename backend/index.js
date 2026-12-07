@@ -4,6 +4,9 @@ const {hideBin}=require("yargs/helpers");
 const {initRepo}=require("./controllers/init.js");
 const {addRepo}=require("./controllers/add.js");
 const {commitRepo}=require("./controllers/commit.js");
+const {pushRepo}=require("./controllers/push.js");
+const {pullRepo}=require("./controllers/pull.js");
+const {revertRepo}=require("./controllers/revert.js");
 
 const argv = yargs(hideBin(process.argv))
     .command("init","Initialize a new repository",{},initRepo)
@@ -23,5 +26,14 @@ const argv = yargs(hideBin(process.argv))
     },(argv)=>{
         commitRepo(argv.message);
     })
+    .command("push","Push commits to s3",{},pushRepo)
+    .command("pull","Pull commits from s3",{},pullRepo)
+    .command("revert <commitID>","Revert to a specific commit",(yargs)=>{
+        yargs.positional("commitID",{
+            describe:"CommitID to revert to",
+            type:"string",
+        })
+    },(argv)=>{
+        revertRepo(argv.commitID);
+    })
     .demandCommand(1,"You Need Atleast One Command").help().argv;
-    
