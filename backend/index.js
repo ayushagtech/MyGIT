@@ -1,3 +1,10 @@
+const express=require("express");
+const dotenv=require("dotenv");
+const mongoose=require("mongoose");
+const cors=require("cors");
+const http=require("http");
+const {Server}=require("socket.io");
+
 const yargs=require("yargs");
 const {hideBin}=require("yargs/helpers");
 
@@ -8,7 +15,10 @@ const {pushRepo}=require("./controllers/push.js");
 const {pullRepo}=require("./controllers/pull.js");
 const {revertRepo}=require("./controllers/revert.js");
 
+dotenv.config();
+
 const argv = yargs(hideBin(process.argv))
+    .command("start","Start a new server",{},startServer)
     .command("init","Initialize a new repository",{},initRepo)
     .command("add <file>","Add a file to the repository",(yargs)=>{
         yargs.positional("file",{
@@ -37,3 +47,49 @@ const argv = yargs(hideBin(process.argv))
         revertRepo(argv.commitID);
     })
     .demandCommand(1,"You Need Atleast One Command").help().argv;
+
+
+function startServer() {
+
+    const app=express();
+    const httpServer=http.createServer(app);
+    const io=new Server(httpServer,{
+        cors:{
+            origin:"*",
+            methods:["GET","POST"],
+        },
+    });
+    let port=process.env.PORT;
+
+    app.use(express.json());
+    app.use(cors({origin:"*"}));
+
+    mongoose.connect(process.env.MONGODB_URL)
+    .then(()=>{
+        console.log("Database Connected");
+    })
+    .catch((err)=>{
+        console.log("Unable to connect to the database",err);
+    });
+
+    app.get("/",(req,res)=>{
+        res.send("Hello");
+    });
+
+    io.on("connection",(socket)=>{
+        socket.on("joinRoom",(userID)=>{
+            console.log("====");
+            console.log(userID);
+            console.log("====");
+            socket.join(userID);
+        });
+    });
+
+    mongoose.connection.once("open",async()=>{
+        console.log("CRUD Operations");
+    });
+
+    httpServer.listen(port,()=>{
+        console.log("Server is listening on port : ",port);
+    });
+}
