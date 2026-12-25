@@ -16,6 +16,10 @@ const {pullRepo}=require("./controllers/pull.js");
 const {revertRepo}=require("./controllers/revert.js");
 
 dotenv.config();
+console.log("MongoDB URL:", !!process.env.MONGODB_URL);
+console.log("JWT Secret:", !!process.env.JWT_SECRET_KEY);
+
+const mainRouter=require("./routes/main.router.js");
 
 const argv = yargs(hideBin(process.argv))
     .command("start","Start a new server",{},startServer)
@@ -72,9 +76,7 @@ function startServer() {
         console.log("Unable to connect to the database",err);
     });
 
-    app.get("/",(req,res)=>{
-        res.send("Hello");
-    });
+    app.use("/",mainRouter);
 
     io.on("connection",(socket)=>{
         socket.on("joinRoom",(userID)=>{
