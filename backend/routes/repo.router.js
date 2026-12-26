@@ -2,13 +2,13 @@ const express=require("express");
 const repoController=require("../controllers/repoController.js");
 const repoRouter=express.Router();
 
-repoRouter.post("/repo/create",repoController.createRepository);
-repoRouter.get("/repo/all",repoController.getAllRepositories);
-repoRouter.get("/repo/:id",repoController.fetchRepositoryById);
-repoRouter.get("/repo/:name",repoController.fetchRepositoryByName);
-repoRouter.get("/repo/:userID",repoController.fetchRepositoryForCurrentUser);
-repoRouter.put("/repo/update/:id",repoController.updateRepositoryById);
-repoRouter.patch("/repo/toggle/:id",repoController.toggleVisibilityById);
-repoRouter.delete("/repo/delete/:id",repoController.deleteRepositoryById);
+repoRouter.post("/create",repoController.createRepository);
+repoRouter.get("/all",repoController.getAllRepositories);
+repoRouter.get("/:id",repoController.fetchRepositoryById);
+repoRouter.get("/:name",repoController.fetchRepositoryByName);
+repoRouter.get("/:userID",repoController.fetchRepositoryForCurrentUser);
+repoRouter.put("/update/:id",repoController.updateRepositoryById);
+repoRouter.patch("/toggle/:id",repoController.toggleVisibilityById);
+repoRouter.delete("/delete/:id",repoController.deleteRepositoryById);
 
 module.exports=repoRouter;

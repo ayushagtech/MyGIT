@@ -2,10 +2,10 @@ const express=require("express");
 const issueController=require("../controllers/issueController.js");
 const issueRouter=express.Router();
 
-issueRouter.post("/issue/create",issueController.createIsuue);
-issueRouter.put("/issue/update/:id",issueController.updateIssueById);
-issueRouter.delete("/issue/delete/:id",issueController.deleteIssueById);
-issueRouter.get("/issue/all",issueController.getAllIssues);
-issueRouter.get("/issue/:id",issueController.getIssueById);
+issueRouter.post("create",issueController.createIsuue);
+issueRouter.put("/update/:id",issueController.updateIssueById);
+issueRouter.delete("/delete/:id",issueController.deleteIssueById);
+issueRouter.get("/all",issueController.getAllIssues);
+issueRouter.get("/:id",issueController.getIssueById);
 
 module.exports=issueRouter;

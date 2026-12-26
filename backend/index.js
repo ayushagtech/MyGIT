@@ -16,8 +16,6 @@ const {pullRepo}=require("./controllers/pull.js");
 const {revertRepo}=require("./controllers/revert.js");
 
 dotenv.config();
-console.log("MongoDB URL:", !!process.env.MONGODB_URL);
-console.log("JWT Secret:", !!process.env.JWT_SECRET_KEY);
 
 const mainRouter=require("./routes/main.router.js");
 
